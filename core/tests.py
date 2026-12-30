@@ -56,7 +56,6 @@ class GriyoSateTests(TestCase):
     def test_crud_menu_setelah_login(self):
         self.client.force_login(self.user)
 
-        # Tambah menu
         response_add = self.client.post(reverse('menu_create'), {
             'nama': 'Tongseng Kambing',
             'kategori': 'kambing',
