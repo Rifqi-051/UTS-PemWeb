@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}Edit Menu{% else %}Tambah Menu{% endif %} — Griyo Sate IKKG{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container contact-wrap">
+    <h1 class="section-title">{% if is_edit %}Edit Menu{% else %}Tambah Menu Baru{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data" class="form-card">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<small class="error-text">{{ field.errors.0 }}</small>{% endif %}
+        </div>
+      {% endfor %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a href="{% url 'menu_list' %}" class="btn btn-outline">Batal</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

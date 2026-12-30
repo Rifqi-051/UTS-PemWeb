@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Griyo Sate IKKG — Beranda{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-content">
+    <p class="eyebrow">UMKM Kuliner Khas Boyolali</p>
+    <h1>{{ profil.nama_usaha|default:"Griyo Sate IKKG" }}</h1>
+    <p class="hero-sub">
+      {{ profil.tagline|default:"Olahan daging kambing dan ayam bakar arang dengan bumbu rempah pilihan." }}
+    </p>
+    <div class="hero-actions">
+      <a href="{% url 'menu_list' %}" class="btn btn-primary">Lihat Katalog Menu</a>
+      <a href="#kontak" class="btn btn-outline-light">Hubungi Kami</a>
+    </div>
+  </div>
+</section>
+
+<section id="tentang" class="section">
+  <div class="container grid-2">
+    <div>
+      <h2 class="section-title">Tentang Kami</h2>
+      <p>
+        {{ profil.deskripsi|default:"Griyo Sate IKKG menyajikan sate kambing muda, tongseng, gulai, serta sate ayam dengan bumbu kacang dan kecap racikan rumah." }}
+      </p>
+    </div>
+    <div class="info-card">
+      <h3>Informasi Usaha</h3>
+      <ul class="info-list">
+        <li><strong>Alamat:</strong> {{ profil.alamat|default:"Dukuh Glagahombo, Desa Blumbang, Kecamatan Klego, Kabupaten Boyolali, Jawa Tengah 57385" }}</li>
+        <li><strong>Telepon:</strong> {{ profil.telepon|default:"0812-3456-7890" }}</li>
+        <li><strong>Email:</strong> {{ profil.email|default:"info@griyosateikkg.com" }}</li>
+        <li><strong>Jam Buka:</strong> {{ profil.jam_buka|default:"Setiap Hari, 10.00 - 22.00 WIB" }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" style="margin-bottom: 0;">Menu Pilihan</h2>
+      <a href="{% url 'menu_list' %}" class="link-accent">Lihat semua &rarr;</a>
+    </div>
+    <div class="menu-grid">
+      {% for item in menu_unggulan %}
+        <article class="menu-card">
+          <div class="menu-photo-frame">
+            {% if item.gambar %}
+              <img src="{{ item.gambar.url }}" alt="{{ item.nama }}">
+            {% else %}
+              <div class="menu-photo-placeholder">
+                <span>Griyo Sate IKKG</span>
+                <small>Belum ada foto menu</small>
+              </div>
+            {% endif %}
+          </div>
+          <div class="menu-body">
+            <div class="badge-row">
+              <span class="badge">{{ item.get_kategori_display }}</span>
+            </div>
+            <div class="menu-head">
+              <h3>{{ item.nama }}</h3>
+            </div>
+            {% if item.deskripsi %}
+              <p class="menu-desc">{{ item.deskripsi|truncatewords:16 }}</p>
+            {% endif %}
+            <div class="menu-footer">
+              <p class="harga" data-harga="{{ item.harga }}" style="margin-top: 0; padding-top: 0;">Rp{{ item.harga }}</p>
+              <a href="{% url 'menu_list' %}" class="btn btn-sm btn-outline">Lihat Menu</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div style="grid-column: 1 / -1;">
+          <p class="muted menu-empty-note">Belum ada menu di database. Login sebagai pengelola atau tambahkan lewat panel Admin.</p>
+        </div>
+
+        <article class="menu-card">
+          <div class="menu-photo-frame">
+            {# Aktifkan baris di bawah setelah foto ditaruh di static/img/ #}
+            {# <img src="{% static 'img/sate-kambing.jpg' %}" alt="Sate Kambing Muda"> #}
+            <div class="menu-photo-placeholder">
+              <span>Slot Foto Sate Kambing</span>
+              <small>static/img/sate-kambing.jpg</small>
+            </div>
+          </div>
+          <div class="menu-body">
+            <div class="badge-row"><span class="badge">Olahan Kambing</span></div>
+            <div class="menu-head"><h3>Sate Kambing Muda</h3></div>
+            <p class="menu-desc">Daging kambing muda bakar arang dengan bumbu kecap dan rempah racikan rumah.</p>
+            <div class="menu-footer">
+              <p class="harga" style="margin-top: 0; padding-top: 0;">Rp -</p>
+              <a href="{% url 'menu_list' %}" class="btn btn-sm btn-outline">Lihat Menu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-photo-frame">
+            {# <img src="{% static 'img/sate-ayam.jpg' %}" alt="Sate Ayam"> #}
+            <div class="menu-photo-placeholder">
+              <span>Slot Foto Sate Ayam</span>
+              <small>static/img/sate-ayam.jpg</small>
+            </div>
+          </div>
+          <div class="menu-body">
+            <div class="badge-row"><span class="badge">Olahan Ayam</span></div>
+            <div class="menu-head"><h3>Sate Ayam</h3></div>
+            <p class="menu-desc">Potongan daging ayam bakar lembut disiram bumbu kacang gurih.</p>
+            <div class="menu-footer">
+              <p class="harga" style="margin-top: 0; padding-top: 0;">Rp -</p>
+              <a href="{% url 'menu_list' %}" class="btn btn-sm btn-outline">Lihat Menu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-photo-frame">
+            {# <img src="{% static 'img/tongseng.jpg' %}" alt="Tongseng Kambing"> #}
+            <div class="menu-photo-placeholder">
+              <span>Slot Foto Tongseng</span>
+              <small>static/img/tongseng.jpg</small>
+            </div>
+          </div>
+          <div class="menu-body">
+            <div class="badge-row"><span class="badge">Berkuah</span></div>
+            <div class="menu-head"><h3>Tongseng Kambing</h3></div>
+            <p class="menu-desc">Kuah rempah hangat dengan irisan kol, tomat, dan daging kambing empuk.</p>
+            <div class="menu-footer">
+              <p class="harga" style="margin-top: 0; padding-top: 0;">Rp -</p>
+              <a href="{% url 'menu_list' %}" class="btn btn-sm btn-outline">Lihat Menu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-photo-frame">
+            {# <img src="{% static 'img/gulai.jpg' %}" alt="Gulai Kambing"> #}
+            <div class="menu-photo-placeholder">
+              <span>Slot Foto Gulai</span>
+              <small>static/img/gulai.jpg</small>
+            </div>
+          </div>
+          <div class="menu-body">
+            <div class="badge-row"><span class="badge">Berkuah</span></div>
+            <div class="menu-head"><h3>Gulai Kambing</h3></div>
+            <p class="menu-desc">Kuah santan rempah gurih yang kaya rasa, cocok dinikmati hangat.</p>
+            <div class="menu-footer">
+              <p class="harga" style="margin-top: 0; padding-top: 0;">Rp -</p>
+              <a href="{% url 'menu_list' %}" class="btn btn-sm btn-outline">Lihat Menu</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="galeri" class="section">
+  <div class="container">
+    <h2 class="section-title">Galeri</h2>
+    <div class="gallery-grid">
+      {% for foto in galeri %}
+        <figure class="galeri-item">
+          <img src="{{ foto.gambar.url }}" alt="{{ foto.judul }}" data-caption="{{ foto.judul }}{% if foto.keterangan %} — {{ foto.keterangan }}{% endif %}">
+          <figcaption>{{ foto.judul }}</figcaption>
+        </figure>
+      {% empty %}
+        <p class="muted">Belum ada foto galeri. Unggah foto melalui halaman Admin Django.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="section section-alt">
+  <div class="container contact-wrap">
+    <h2 class="section-title">Kirim Pesan / Pertanyaan</h2>
+    <form method="post" id="kontak-form" class="form-card" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<small class="error-text">{{ field.errors.0 }}</small>{% endif %}
+        </div>
+      {% endfor %}
+      <small id="kontak-error" class="error-text"></small>
+      <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

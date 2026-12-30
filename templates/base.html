@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Griyo Sate IKKG{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="{% url 'index' %}" class="brand">Griyo Sate <span>IKKG</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka navigasi">&#9776;</button>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="{% url 'index' %}">Beranda</a>
+        <a href="{% url 'index' %}#tentang">Tentang</a>
+        <a href="{% url 'menu_list' %}">Menu</a>
+        <a href="{% url 'index' %}#galeri">Galeri</a>
+        <a href="{% url 'index' %}#kontak">Kontak</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'menu_create' %}" class="btn btn-sm btn-primary">+ Menu</a>
+          <form action="{% url 'logout' %}" method="post" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline">Logout ({{ user.username }})</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn btn-sm btn-outline">Login Pengelola</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% block hero_banner %}{% endblock %}
+
+  {% if messages %}
+    <div class="container alert-container">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}">
+          <span>{{ message }}</span>
+          <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Griyo Sate IKKG &bull; Dukuh Glagahombo, Desa Blumbang, Kecamatan Klego, Kabupaten Boyolali, Jawa Tengah 57385</p>
+      <p>Telp: 0812-3456-7890</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox-modal" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup">&times;</button>
+    <img src="" alt="" id="lightbox-img">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

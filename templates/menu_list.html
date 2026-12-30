@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Katalog Menu — Griyo Sate IKKG{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1 class="section-title">Katalog Menu</h1>
+      {% if user.is_authenticated %}
+        <a href="{% url 'menu_create' %}" class="btn btn-primary">+ Tambah Menu</a>
+      {% endif %}
+    </div>
+
+    <div class="toolbar">
+      <form method="get" class="search-form">
+        <input type="search" id="menu-search" name="q" value="{{ q }}" placeholder="Cari sate, tongseng, gulai..." class="form-control">
+      </form>
+      <div class="filter-group">
+        <button type="button" class="filter-btn {% if not kategori_aktif %}active{% endif %}" data-filter="all">Semua</button>
+        <button type="button" class="filter-btn {% if kategori_aktif == 'kambing' %}active{% endif %}" data-filter="kambing">Kambing</button>
+        <button type="button" class="filter-btn {% if kategori_aktif == 'ayam' %}active{% endif %}" data-filter="ayam">Ayam</button>
+        <button type="button" class="filter-btn {% if kategori_aktif == 'minuman' %}active{% endif %}" data-filter="minuman">Minuman</button>
+      </div>
+    </div>
+
+    <div class="card-grid" id="menu-grid">
+      {% for item in daftar_menu %}
+        <article class="card menu-card"
+                 data-kategori="{{ item.kategori }}"
+                 data-nama="{{ item.nama|lower }}"
+                 data-deskripsi="{{ item.deskripsi|lower }}">
+          {% if item.gambar %}
+            <img src="{{ item.gambar.url }}" alt="{{ item.nama }}" class="card-img">
+          {% else %}
+            <div class="card-img placeholder-img">{{ item.get_kategori_display }}</div>
+          {% endif %}
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge">{{ item.get_kategori_display }}</span>
+              <span class="badge badge-soft">{{ item.get_level_pedas_display }}</span>
+              {% if not item.tersedia %}<span class="badge badge-warn">Habis</span>{% endif %}
+            </div>
+            <h3>{{ item.nama }}</h3>
+            <p class="muted">{{ item.deskripsi }}</p>
+            <p class="harga" data-harga="{{ item.harga }}">Rp{{ item.harga }}</p>
+            {% if user.is_authenticated %}
+              <div class="card-actions">
+                <a href="{% url 'menu_update' item.pk %}" class="btn btn-sm btn-outline">Edit</a>
+                <a href="{% url 'menu_delete' item.pk %}" class="btn btn-sm btn-danger">Hapus</a>
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% empty %}
+        <p class="muted">Belum ada data menu.</p>
+      {% endfor %}
+    </div>
+    <p id="empty-filter-msg" class="muted" hidden>Tidak ada menu yang cocok dengan filter atau pencarian tersebut.</p>
+  </div>
+</section>
+{% endblock %}

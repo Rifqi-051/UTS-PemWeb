@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Hapus Menu — Griyo Sate IKKG{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container contact-wrap">
+    <div class="form-card">
+      <h1>Hapus Menu</h1>
+      <p>Yakin ingin menghapus <strong>{{ menu.nama }}</strong> dari database?</p>
+      <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+        <a href="{% url 'menu_list' %}" class="btn btn-outline">Batal</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

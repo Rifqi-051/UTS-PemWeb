@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Login Pengelola — Griyo Sate IKKG{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container contact-wrap">
+    <h1 class="section-title">Login Pengelola</h1>
+    <form method="post" class="form-card">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <p class="error-text">{{ form.non_field_errors.0 }}</p>
+      {% endif %}
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn btn-primary">Masuk</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
