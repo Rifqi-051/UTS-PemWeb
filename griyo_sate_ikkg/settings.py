@@ -24,7 +24,7 @@ SECRET_KEY = 'django-insecure-+@(2i8@@#gq8gof^iy&i2%_!b1c3c7lx6hnc2bwl!oq@0a#xn(
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['griyo-sate-ikkg', '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['rifqirengga.pythonanywhere.com', '127.0.0.1', 'localhost']
 
 # Application definition
 
